@@ -4,6 +4,7 @@ import cn.edu.guet.cms3.entity.Role;
 import cn.edu.guet.cms3.mapper.RoleMapper;
 import cn.edu.guet.cms3.service.RoleService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,9 +17,10 @@ public class RoleServiceImpl implements RoleService {
     private RoleMapper roleMapper;
 
     @Override
-    public List<Role> getRoleInfoPage() {
-
-//        roleMapper.selectPage();
-        return roleMapper.getRoleInfoPage();
+    public IPage<Role> getRoleInfoPage(int current, int size) {
+        // current：当前页
+        // size：每页X条记录
+        Page<Role> page = new Page<Role>(current, size);
+        return roleMapper.selectPage(page,null);
     }
 }

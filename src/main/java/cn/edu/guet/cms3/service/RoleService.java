@@ -1,9 +1,10 @@
 package cn.edu.guet.cms3.service;
 
 import cn.edu.guet.cms3.entity.Role;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 
 import java.util.List;
 
 public interface RoleService {
-    List<Role> getRoleInfoPage();
+    IPage<Role> getRoleInfoPage(int current, int size);
 }

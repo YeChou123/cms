@@ -4,6 +4,8 @@ import cn.edu.guet.cms3.dto.LoginDTO;
 import cn.edu.guet.cms3.service.LoginService;
 import cn.edu.guet.cms3.util.Result;
 import cn.edu.guet.cms3.vo.LoginVO;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,7 +18,17 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class LoginController {
 
-    @Autowired
+    @PostConstruct
+    public void init() {
+        log.info("这是postConstruct");
+        log.info("kkkkkkkkk {}", loginService);
+    }
+
+    @Resource(name="test")
+    public void setLoginService(LoginService loginService) {
+        this.loginService = loginService;
+    }
+
     private LoginService loginService;
 
     @PostMapping("/login")

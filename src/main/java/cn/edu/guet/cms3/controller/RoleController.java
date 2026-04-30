@@ -3,7 +3,9 @@ package cn.edu.guet.cms3.controller;
 import cn.edu.guet.cms3.entity.Role;
 import cn.edu.guet.cms3.service.RoleService;
 import cn.edu.guet.cms3.util.Result;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,8 +19,8 @@ public class RoleController {
     @Autowired
     private RoleService roleService;
 
-    @PostMapping("/getRoleInfoPage")
-    public Result<List<Role>> getRoleInfoPage() {
-        return Result.success(roleService.getRoleInfoPage());
+    @GetMapping("/getRoleInfoPage")
+    public Result<IPage<Role>> getRoleInfoPage(int current, int size) {
+        return Result.success(roleService.getRoleInfoPage(current, size));
     }
 }
