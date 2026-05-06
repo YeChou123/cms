@@ -3,7 +3,7 @@ create table cms.permission
     id          int auto_increment comment '权限ID'
         primary key,
     name        varchar(50)                          not null comment '权限名称，如：用户管理、新增用户',
-    type        enum ('directory', 'menu', 'button') not null comment '权限类型：directory-目录, menu-菜单, button-按钮',
+    type        enum ('DIRECTORY', 'MENU', 'BUTTON') not null comment '权限类型：directory-目录, menu-菜单, button-按钮',
     code        varchar(100)                         null comment '权限标识符，如：sys:user:add',
     path        varchar(255)                         null comment '路由路径或接口路径',
     parent_id   int      default 0                   null comment '父权限ID，0表示顶级',
