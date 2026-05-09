@@ -20,7 +20,7 @@ public class LoginController {
     @PostConstruct
     public void init() {
         log.info("这是postConstruct");
-        log.info("kkkkkkkkk {}", loginService);
+        log.info("loginService {}", loginService);
     }
 
     @Resource(name="test")
