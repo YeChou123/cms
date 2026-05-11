@@ -4,15 +4,18 @@ import cn.edu.guet.cms3.entity.Role;
 import cn.edu.guet.cms3.mapper.RoleMapper;
 import cn.edu.guet.cms3.service.RoleService;
 import cn.edu.guet.cms3.util.PageRequest;
+import cn.edu.guet.cms3.util.Result;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 public class RoleServiceImpl implements RoleService {
 
@@ -33,5 +36,11 @@ public class RoleServiceImpl implements RoleService {
         }
 
         return roleMapper.selectPage(page, queryWrapper);
+    }
+
+    @Override
+    public Result deleteRole(Integer id) {
+        log.info("删除角色删除角色删除角色删除角色删除角色删除角色删除角色删除角色删除角色删除角色删除角色删除角色");
+        return null;
     }
 }
