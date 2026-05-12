@@ -2,6 +2,7 @@ package cn.edu.guet.cms3.aop;
 
 import cn.edu.guet.cms3.annotation.RequiresPermission;
 import cn.edu.guet.cms3.context.UserContext;
+import cn.edu.guet.cms3.exception.PermissionException;
 import cn.edu.guet.cms3.vo.UserLoginVO;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -26,7 +27,7 @@ public class PermissionAspect {
         String permission = requiresPermission.value();
         log.info("当前权限：{}",permission);
         if (!loginUser.hasPermission(permission)) {
-            throw new RuntimeException("无权限操作");
+            throw new PermissionException("无权限操作，请联系管理员");
         }
 
         return joinPoint.proceed();

@@ -1,6 +1,7 @@
 package cn.edu.guet.cms3.interceptor;
 
 import cn.edu.guet.cms3.context.UserContext;
+import cn.edu.guet.cms3.exception.IllegalUserException;
 import cn.edu.guet.cms3.vo.UserLoginVO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,11 +30,16 @@ public class LoginInterceptor implements HandlerInterceptor {
         log.info("----------------拦截器------------------");
         // 1. 获取 Header 中的原始 Token 字符串
         String authHeader = request.getHeader("Authorization");
+        // User-Agent可以看出用户使用的是什么浏览器
+        String agent=request.getHeader("User-Agent");
+        log.info("客户使用的浏览器是：{}",agent);
+        String schoolName=request.getHeader("schoolName");
+        log.info("学校名称：{}",schoolName);
 
         // 2. 校验格式：必须不为空且以 "Bearer " 开头
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             log.warn("未检测到 Bearer Token，请求路径: {}", request.getRequestURI());
-            throw new RuntimeException("请先登录");
+            throw new IllegalUserException("请先登录");
         }
 
         // 3. 剥离前缀，获取真实的 Token (UUID 部分)
